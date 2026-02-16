@@ -1,12 +1,14 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 import { NaviComponent } from './comps/navi/navi.component';
+import { LoginComponent } from './comps/login/login.component';
+import { HomeComponent } from "./comps/home/home.component";
 
 @Component({
   selector: 'app-root',
-  imports: [NaviComponent],
+  standalone: true,
+  imports: [NaviComponent, LoginComponent, HomeComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
   title = 'my-app';

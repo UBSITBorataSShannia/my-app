@@ -1,12 +1,11 @@
+
 import { Component } from '@angular/core';
-import { AppComponent } from '../../app.component';
 
 @Component({
   selector: 'app-navi',
-  imports: [NaviComponent],
+  standalone: true,
   templateUrl: './navi.component.html',
-  styleUrl: './navi.component.css'
-  
+  styleUrls: ['./navi.component.css']
 })
 export class NaviComponent {
 
