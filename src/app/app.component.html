@@ -1,8 +1,13 @@
-<h1>This is angular </h1>
-<app-home></app-home>
-<app-navi></app-navi>
-<app-login></app-login>
-<div class = "container-fluid">
-  <!--add a log-in form-->
-</div>
-<footer></footer>
+<nav class="nav">
+  <a routerLink="/home" routerLinkActive="active">Home</a>
+  <a routerLink="/grade-calculator" routerLinkActive="active">Grade Calculator</a>
+  <a routerLink="/login" routerLinkActive="active">Login</a>
+</nav>
+
+<hr>
+
+<router-outlet></router-outlet>
+
+<footer class="footer">
+  <p>My Angular App</p>
+</footer>

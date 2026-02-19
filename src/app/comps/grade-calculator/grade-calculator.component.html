@@ -1,0 +1,77 @@
+<div class="grade-calculator-container">
+  <h2>Grade Calculator</h2>
+  
+  <div class="info-section">
+    <h3>Student Information</h3>
+    <p><strong>Student Name:</strong> {{ studentName }}</p>
+    <p><strong>Score:</strong> {{ score }}</p>
+    <p><strong>Grade:</strong> <span [style.color]="gradeColor">{{ getLetterGrade() }}</span></p>
+  </div>
+
+  <div class="form-group">
+    <label for="studentNameInput">Student Name:</label>
+    <input 
+      id="studentNameInput"
+      type="text" 
+      [(ngModel)]="studentName" 
+      placeholder="Enter student name"
+      class="form-input"
+    />
+    <p><em>Real-time update: {{ studentName }}</em></p>
+  </div>
+
+  <div class="form-group">
+    <label for="scoreInput">Score:</label>
+    <input 
+      id="scoreInput"
+      type="number" 
+      (input)="onScoreInput($event)"
+      [max]="100"
+      [attr.aria-label]="'Student score input, current value: ' + score"
+      placeholder="Enter score (0-100)"
+      class="form-input"
+    />
+    <p><em>Updated Score: {{ score }}</em></p>
+  </div>
+
+  <div class="table-section">
+    <h3>Grade Summary</h3>
+    <table class="grade-table">
+      <tr>
+        <td [attr.colspan]="colSpan" class="header-cell">Grade Details</td>
+      </tr>
+      <tr>
+        <td>Student:</td>
+        <td>{{ studentName }}</td>
+      </tr>
+      <tr>
+        <td>Score:</td>
+        <td>{{ score }}/100</td>
+      </tr>
+      <tr>
+        <td>Letter Grade:</td>
+        <td [style.color]="gradeColor" class="grade-cell">{{ getLetterGrade() }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div 
+    [class.passing]="score >= 60" 
+    [class.failing]="score < 60"
+    class="status-div"
+  >
+    <h4>Status:</h4>
+    <p *ngIf="score >= 60" class="passing-text">✓ PASSING</p>
+    <p *ngIf="score < 60" class="failing-text">✗ FAILING</p>
+  </div>
+
+  <div class="button-group">
+    <button 
+      (click)="submitGrade()"
+      [disabled]="!studentName || score < 0 || score > 100"
+      class="submit-btn"
+    >
+      Submit Grade
+    </button>
+  </div>
+</div>
